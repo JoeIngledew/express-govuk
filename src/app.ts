@@ -7,8 +7,7 @@ import livereload from 'connect-livereload';
 
 import config from '#config.js';
 import { initializeI18nextSync } from '#src/scripts/helpers/index.js';
-import { setupCsrf, setupMiddlewares, setupConfig, setupLocaleMiddleware } from '#middleware/index.js';
-import { nunjucksSetup, rateLimitSetup, helmetSetup, axiosMiddleware } from '#utils/index.js';
+import { setupCsrf, setupMiddlewares, setupConfig, setupLocaleMiddleware, nunjucksSetup, rateLimitSetup, helmetSetup, axiosMiddleware } from '#src/middleware/index.js';
 import indexRouter from '#routes/index.js';
 
 const TRUST_FIRST_PROXY = 1;

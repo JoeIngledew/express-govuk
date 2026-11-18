@@ -1,7 +1,7 @@
 import nunjucks from 'nunjucks';
 import path from 'node:path';
 import type { Application } from 'express';
-import { getLatestBuildFile } from './buildHelper.js';
+import { getLatestBuildFile } from '#utils/buildHelper.js';
 import { nunjucksT } from '#src/scripts/helpers/index.js';
 
 export const nunjucksSetup = (app: Application): void => {
