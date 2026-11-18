@@ -1,0 +1,22 @@
+// BRANDING: use for govuk services
+// @use "govuk-frontend/dist/govuk/index";
+
+// BRANDING: use for non-govuk services
+@use "govuk-frontend/dist/govuk/index" as * with (
+    $govuk-font-family: ("Helvetica Neue", Helvetica, Arial, sans-serif),
+    $govuk-functional-colours: (
+        brand: #00a297
+    ),
+);
+
+// BRANDING: use for non-govuk services
+.app-generic-header--custom-spacing {
+    /* Custom header spacing rules */
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+// BRANDING: use for non-govuk services
+.app-generic-footer {
+    border-top: 10px solid;
+    border-top-color: #00a297 !important;
+}

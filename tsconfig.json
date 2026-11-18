@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "es2025",
+    "lib": ["ES2025", "DOM"],
+    "module": "nodenext",
+    "outDir": "public",
+    "skipLibCheck": true,
+    "rootDir": ".",
+    "resolveJsonModule": true,
+    "strict": true,
+    "noEmitOnError": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "#*": ["./*"]
+    },
+    "types": ["node", "body-parser"]
+  },
+  "include": [
+    "src/**/*",
+    "middleware/**/*",
+    "utils/**/*.ts",
+    "routes/**/*",
+    "scripts/**/*.ts",
+    "index.ts",
+    "esbuild.ts",
+    "config.ts",
+    "types/**/*.ts",
+    "tests/**/*.ts",
+    "packages/**/*.ts"
+  ],
+  "exclude": ["node_modules", "public"]
+}

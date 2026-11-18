@@ -1,0 +1,33 @@
+{
+  "common": {
+    "back": "Back",
+    "change": "Change",
+    "remove": "Remove",
+    "save": "Save",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "error": "Error",
+    "warning": "Warning",
+    "errorSummaryTitle": "There is a problem"
+  },
+  "navigation": {
+    "mainNav": {},
+    "footer": {
+      "accessibility": "Accessibility",
+      "cookiePolicy": "Cookies",
+      "privacyPolicy": "Privacy"
+    }
+  },
+  "pages": {
+    "home": {
+      "defaultTemplate": "Hello, world!"
+    }
+  },
+  "components": {
+    "phaseBanner": {
+      "feedbackText": "This is a new service",
+      "feedbackLinkTextHTML": ""
+    }
+  }
+}

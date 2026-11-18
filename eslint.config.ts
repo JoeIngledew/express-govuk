@@ -1,0 +1,121 @@
+import globals from 'globals';
+import jsdocPlugin from 'eslint-plugin-jsdoc';
+import tsParser from '@typescript-eslint/parser';
+import love from 'eslint-config-love';
+
+export default [
+  {
+    ...love,
+    files: ['**/*.js', '**/*.ts'],
+  },
+  {
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+    },
+  },
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+      },
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+    plugins: {
+      jsdoc: jsdocPlugin,
+    },
+    rules: {
+      'indent': 'off',
+      'linebreak-style': 'off',
+      'quotes': 'off',
+      'semi': 'off',
+      'no-console': 'off', // Stops complaining about putting messages in the console
+      'no-param-reassign': ['error', { props: false }], // Allow modifying properties of function parameters (common in Express middleware and reducers)
+      'no-negated-condition': 'off', // Allow negated conditions as they can improve readability in certain contexts
+      'jsdoc/check-alignment': 'error',
+      'jsdoc/check-param-names': 'error',
+      'jsdoc/check-tag-names': 'error',
+      'jsdoc/check-types': 'error',
+      'jsdoc/implements-on-classes': 'error',
+      'jsdoc/newline-after-description': 'off',
+      'jsdoc/no-undefined-types': 'error',
+      'jsdoc/require-description': 'error',
+      'jsdoc/require-jsdoc': [
+        'error',
+        {
+          require: {
+            FunctionDeclaration: true,
+            MethodDefinition: true,
+            ClassDeclaration: true,
+            ArrowFunctionExpression: true,
+            FunctionExpression: true,
+          },
+        },
+      ],
+      'jsdoc/require-param': 'error',
+      'jsdoc/require-param-description': 'error',
+      'jsdoc/require-param-name': 'error',
+      'jsdoc/require-param-type': 'error',
+      'jsdoc/require-returns': 'error',
+      'jsdoc/require-returns-check': 'error',
+      'jsdoc/require-returns-description': 'error',
+      'jsdoc/require-returns-type': 'error',
+      // TypeScript declaration file best practices
+      '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-extraneous-class': ['error', { allowStaticOnly: true }],
+      '@typescript-eslint/no-namespace': 'off', // Allow namespaces for declaration files
+      '@typescript-eslint/triple-slash-reference': [
+        'error',
+        { path: 'never', types: 'prefer-import', lib: 'never' }
+      ],
+      '@typescript-eslint/no-var-requires': 'error',
+      '@typescript-eslint/no-explicit-any': 'warn',
+    },
+  },
+  {
+    files: ['**/*.d.ts'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off', // Sometimes needed in d.ts
+      '@typescript-eslint/no-empty-interface': 'off', // Sometimes needed in d.ts
+      '@typescript-eslint/no-namespace': 'off', // Namespaces are allowed in d.ts     
+    },
+  },
+  {
+    ignores: [
+      'node_modules/*',
+      'public/*',
+      'tests/playwright/**/*.spec.ts', // E2E test specs in new Playwright structure
+      'tests/playwright/fixtures/*', // Test fixtures
+      'tests/playwright/factories/*', // Test factories and mock handlers
+      'tests/playwright/pages/*', // Page object models
+      'tests/playwright/utils/*', // Test utilities and helpers
+      'tests/playwright/playwright.config.ts', // Playwright configuration file
+      'tests/helpers/*', // Test helper utilities (if any remain)
+      'eslint.config.js', // Parsing error this file was not found by the project service. Consider either including it in the `tsconfig.json` or including it in `allowDefaultProject`,
+      'coverage', // Ignore the code coverage output from linter
+      'scripts/e2e_coverage/*', // Route coverage analysis scripts
+    ],
+  },
+  {
+    overrides: [
+      {
+        files: ["**/*.test.ts"],
+        plugins: ["jest"],
+        env: {
+          "jest/globals": true,
+        },
+      },
+    ],
+  },
+];
