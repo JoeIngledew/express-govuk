@@ -22,6 +22,6 @@ export function devDebug(message: string): void {
   }
 }
 
-export function isDevelopment() {
+export function isDevelopment(): boolean {
   return process.env.NODE_ENV === 'development' || process.env.NODE_ENV === undefined;
 }

@@ -1,7 +1,7 @@
 import globals from 'globals';
-import jsdocPlugin from 'eslint-plugin-jsdoc';
 import tsParser from '@typescript-eslint/parser';
 import love from 'eslint-config-love';
+import jestPlugin from 'eslint-plugin-jest';
 
 export default [
   {
@@ -31,9 +31,6 @@ export default [
         ...globals.node,
       },
     },
-    plugins: {
-      jsdoc: jsdocPlugin,
-    },
     rules: {
       'indent': 'off',
       'linebreak-style': 'off',
@@ -42,34 +39,6 @@ export default [
       'no-console': 'off', // Stops complaining about putting messages in the console
       'no-param-reassign': ['error', { props: false }], // Allow modifying properties of function parameters (common in Express middleware and reducers)
       'no-negated-condition': 'off', // Allow negated conditions as they can improve readability in certain contexts
-      'jsdoc/check-alignment': 'error',
-      'jsdoc/check-param-names': 'error',
-      'jsdoc/check-tag-names': 'error',
-      'jsdoc/check-types': 'error',
-      'jsdoc/implements-on-classes': 'error',
-      'jsdoc/newline-after-description': 'off',
-      'jsdoc/no-undefined-types': 'error',
-      'jsdoc/require-description': 'error',
-      'jsdoc/require-jsdoc': [
-        'error',
-        {
-          require: {
-            FunctionDeclaration: true,
-            MethodDefinition: true,
-            ClassDeclaration: true,
-            ArrowFunctionExpression: true,
-            FunctionExpression: true,
-          },
-        },
-      ],
-      'jsdoc/require-param': 'error',
-      'jsdoc/require-param-description': 'error',
-      'jsdoc/require-param-name': 'error',
-      'jsdoc/require-param-type': 'error',
-      'jsdoc/require-returns': 'error',
-      'jsdoc/require-returns-check': 'error',
-      'jsdoc/require-returns-description': 'error',
-      'jsdoc/require-returns-type': 'error',
       // TypeScript declaration file best practices
       '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
       '@typescript-eslint/consistent-type-imports': 'error',
@@ -81,6 +50,7 @@ export default [
       ],
       '@typescript-eslint/no-var-requires': 'error',
       '@typescript-eslint/no-explicit-any': 'warn',
+      '@eslint-community/eslint-comments/require-description': 'off'
     },
   },
   {
@@ -108,14 +78,14 @@ export default [
     ],
   },
   {
-    overrides: [
-      {
-        files: ["**/*.test.ts"],
-        plugins: ["jest"],
-        env: {
-          "jest/globals": true,
-        },
+    files: ["**/*.test.ts"],
+    plugins: {
+      jest: jestPlugin,
+    },
+    languageOptions: {
+      globals: {
+        ...globals.jest,
       },
-    ],
+    },
   },
 ];

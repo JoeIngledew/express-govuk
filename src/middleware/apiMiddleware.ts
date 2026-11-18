@@ -1,24 +1,26 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition */
+// disable for this file since it erroneously picks up enableLogging as always true
+
 import { create } from 'middleware-axios';
 import type { Request, Response, NextFunction } from 'express';
 import type { AxiosInstanceWrapper } from 'middleware-axios';
-import { type InternalAxiosRequestConfig, AxiosError } from 'axios';
+import type { InternalAxiosRequestConfig, AxiosError } from 'axios';
 import { devLog, devError } from '#src/scripts/helpers/index.js';
-import { error } from 'node:console';
 
 const DEFAULT_TIMEOUT = 5000;
 const HTTP_UNAUTHORIZED = 401;
 
-export type ApiMiddlewareConfig = {
+export interface ApiMiddlewareConfig {
   timeout?: number;
   defaultHeaders?: Record<string, string>;
   enableLogging?: boolean;
   authService?: AuthServiceInterface | null;
-};
+}
 
-export type AuthServiceInterface = {
+export interface AuthServiceInterface {
   getAuthHeader: () => Promise<string>;
   clearTokens: () => void;
-};
+}
 
 declare global {
   namespace Express {

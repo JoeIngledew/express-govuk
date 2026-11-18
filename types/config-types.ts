@@ -1,4 +1,4 @@
-export type AppConfig = {
+export interface AppConfig {
 	port: number;
 	environment: string;
 	appName: string;
@@ -6,25 +6,25 @@ export type AppConfig = {
 	// Add any other app configuration properties
 }
 
-export type CsrfConfig = {
+export interface CsrfConfig {
 	cookieName: string;
 	secure: boolean;
 	httpOnly: boolean;
 }
 
-export type SessionConfig = {
+export interface SessionConfig {
 	secret: string;
 	name: string;
 	resave: boolean;
 	saveUninitialized: boolean;
 }
 
-export type PathsConfig = {
+export interface PathsConfig {
 	static: string;
 	views: string;
 }
 
-export type Config = {
+export interface Config {
 	CONTACT_EMAIL: string | undefined;
 	CONTACT_PHONE: string | undefined;
 	DEPARTMENT_NAME: string | undefined;

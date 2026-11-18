@@ -84,6 +84,7 @@
     "globals": "^17.14.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
+    "jiti": "^2.7.0",
     "lint-staged": "^17.6.1",
     "nodemon": "^3.1.14",
     "playwright-core": "^1.65.1",
@@ -92,7 +93,8 @@
     "sass-embedded": "^1.108.2",
     "ts-jest": "^29.4.15",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "husky": {
     "hooks": {
