@@ -6,3 +6,5 @@ export { helmetSetup } from './helmetSetup.js';
 export { nunjucksSetup } from './nunjucksSetup.js';
 export { rateLimitSetup } from './rateLimitSetup.js';
 export { axiosMiddleware } from './axiosSetup.js';
+export { prevUrlMiddleware } from './prevUrlMiddleware.js';
+export { cookieConsentMiddleware } from './cookieConsentMiddleware.js';

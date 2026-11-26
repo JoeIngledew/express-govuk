@@ -5,7 +5,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const RANDOMBYTES = 16;
 
-export const nonceMiddleware = (req: Request, res: Response, next: NextFunction): void => {
+export const nonceMiddleware = (_req: Request, res: Response, next: NextFunction): void => {
   res.locals.cspNonce = crypto.randomBytes(RANDOMBYTES).toString('base64');
   next();
 }

@@ -50,7 +50,8 @@ export default [
       ],
       '@typescript-eslint/no-var-requires': 'error',
       '@typescript-eslint/no-explicit-any': 'warn',
-      '@eslint-community/eslint-comments/require-description': 'off'
+      '@eslint-community/eslint-comments/require-description': 'off',
+      '@typescript-eslint/no-magic-numbers': 'off',
     },
   },
   {

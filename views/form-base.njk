@@ -1,0 +1,28 @@
+{% extends "base.njk" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: back or prevUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form action={{ postUrl }} method="post" novalidate>
+        {% if errors %}
+          {{ govukErrorSummary({
+            titleText: "There is a problem",
+            errorList: errors
+          }) }}
+        {% endif %}
+
+        {% block formBody %}{% endblock %}
+
+        <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+      </form>
+    </div>
+  </div>
+{% endblock %}

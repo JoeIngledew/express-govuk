@@ -1,0 +1,21 @@
+{% extends "form-base.njk" %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block formBody %}
+  {{ govukCheckboxes({
+    hint: hint,
+    name: name,
+    id: id,
+    attributes: attributes,
+    classes: classes,
+    formGroup: formGroup,
+    fieldset: fieldset,
+    describedBy: describedBy,
+    idPrefix: idPrefix,
+    items: items,
+    values: values,
+    errorMessage: errorMessage
+  }) }}
+{% endblock %}

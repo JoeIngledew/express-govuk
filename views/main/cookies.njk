@@ -1,0 +1,146 @@
+{% extends "base.njk" %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Cookies</h1>
+
+      {% if showSuccess %}
+        {% call govukNotificationBanner({ type: "success" }) %}
+          <p class="govuk-notification-banner__heading">
+            You’ve set your cookie preferences. 
+            <a class="govuk-notification-banner__link" href="{{ returnTo }}">Go back to the page you were looking at.</a>.
+          </p>
+        {% endcall %}
+      {% endif %}
+
+      <p class="govuk-body">
+        Cookies are small files saved on your phone, tablet or computer when you visit a website.
+      </p>
+      <p class="govuk-body">
+        We use cookies to:
+      <p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>remember what messages you have been shown so we do not show them again</li>
+        <li>temporarily store information you enter so you can complete your application smoothly</li>
+        <li>understand how you use the service so we can update and improve it</li>
+      </ul>
+      <div class="govuk-inset-text">
+        The cookies we use don't identify you personally.
+      </div>
+
+      <h2 class="govuk-heading-l">Strictly necessary cookies</h1>
+      <p class="govuk-body">
+        These cookies are essential for the service to work. They enable core features such as form submission and security. They are always active and cannot be turned off.
+      </p>
+
+      {{ govukTable({
+        firstCellIsHeader: true,
+        head: [
+          {
+            text: "Name"
+          },
+          {
+            text: "Purpose"
+          },
+          {
+            text: "Expires"
+          }
+        ],
+        rows: [
+          [
+            {
+              text: "sessionId"
+            },
+            {
+              text: "Uniquely identifies your session"
+            },
+            {
+              text: "When you close the browser"
+            }
+          ],
+          [
+            {
+              text: "cookie-consent"
+            },
+            {
+              text: "Saves your preferences on analytics cookies"
+            },
+            {
+              text: "30 days"
+            }
+          ],
+          [
+            {
+              text: "hide-banner"
+            },
+            {
+              text: "Saves your decision to close the cookie banner"
+            },
+            {
+              text: "30 days"
+            }
+          ]
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-l">Analytics cookies (optional)</h1>
+      <p class="govuk-body">
+        These cookies help us understand how people use the service. This information allows us to improve content and usability. You can choose to accept or reject them.
+      </p>
+
+      {{ govukTable({
+        firstCellIsHeader: true,
+        head: [
+          {
+            text: "Name"
+          },
+          {
+            text: "Purpose"
+          },
+          {
+            text: "Expires"
+          }
+        ],
+        rows: [
+        ]
+      }) }}
+
+      <form action="/cookies" method="post" novalidate>
+        {{ govukRadios({
+          name: "acceptAnalytics",
+          id: "acceptAnalytics",
+          fieldset: {
+            legend: {
+              text: "Do you want to accept analytics cookies?",
+              classes: "govuk-fieldset__legend govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              checked: cookieConsent == 'yes'
+            },
+            {
+              value: "no",
+              text: "No",
+              checked: cookieConsent != 'yes'
+            }
+          ]
+        }) }}
+
+        <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+        <input type="hidden" name="returnTo" value="{{ returnTo }}">
+
+        {{ govukButton({
+          text: "Save cookie settings"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

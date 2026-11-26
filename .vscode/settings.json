@@ -8,5 +8,8 @@
   "[javascript]": {
     "editor.maxTokenizationLineLength": 2500,
     "editor.tabSize": 2
+  },
+  "[nunjucks]": {
+    "editor.tabSize": 2
   }
 }

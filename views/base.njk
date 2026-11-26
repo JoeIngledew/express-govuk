@@ -1,6 +1,7 @@
 {% extends "govuk/template.njk" %}
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
 {% from "govuk/components/generic-header/macro.njk" import govukGenericHeader %}
+{% from "govuk/components/cookie-banner/macro.njk" import govukCookieBanner %}
 
 {# BRANDING: Set for non-govuk services #}
 {% set themeColor = "#00a297" %}
@@ -25,9 +26,79 @@
   <script type="module" nonce="{{ cspNonce }}" src="/js/{{getAsset('custom','min.js')}}"></script>
 {% endblock %}
 
+{% set cookieHtml %}
+  <p class="govuk-body">We use some essential cookies to make this service work.</p>
+  <p class="govuk-body">We’d also like to use analytics cookies so we can understand how you use the service and make improvements.</p>
+{% endset %}
+{% set acceptHtml %}
+  <p class="govuk-body">You’ve accepted additional cookies. You can <a class="govuk-link" href="#">change your cookie settings</a> at any time.</p>
+{% endset %}
+{% set rejectedHtml %}
+  <p class="govuk-body">You’ve rejected additional cookies. You can <a class="govuk-link" href="#">change your cookie settings</a> at any time.</p>
+{% endset %}
+
 {% block bodyStart %}
   <script nonce="{{ cspNonce }}">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
-  {# cookie policy #}
+
+  {% if hideCookieMessage %}
+  {% else %}
+    <form action="/header-cookies" method="post" novalidate>
+      {{ govukCookieBanner({
+        ariaLabel: "Cookies on [name of service]",
+        messages: [
+          {
+            headingText: "Cookies on [name of service]",
+            html: cookieHtml,
+            actions: [
+              {
+                text: "Accept analytics cookies",
+                type: "submit",
+                name: "cookies[additional]",
+                value: "yes"
+              },
+              {
+                text: "Reject analytics cookies",
+                type: "submit",
+                name: "cookies[additional]",
+                value: "no"
+              },
+              {
+                text: "View cookies",
+                href: "/cookies?returnTo=" + prevUrl
+              }
+            ],
+            hidden: cookieConsent
+          },
+          {
+            html: acceptHtml,
+            actions: [
+              {
+                text: "Hide cookie message",
+                type: "submit",
+                name: "cookies[hide]",
+                value: "yes"
+              }
+            ],
+            hidden: cookieConsent !== 'yes'
+          },
+          {
+            html: rejectedHtml,
+            actions: [
+              {
+                text: "Hide cookie message",
+                type: "submit",
+                name: "cookies[hide]",
+                value: "yes"
+              }
+            ],
+            hidden: cookieConsent !== 'no'
+          }
+        ]
+      }) }}
+      <input type="hidden" name="returnTo" value="{{ prevUrl }}">
+      <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+    </form>
+  {% endif %}
 {% endblock %}
 
 {% block header %}
@@ -68,7 +139,7 @@
           text: t('navigation.footer.accessibility')
         },
         {
-          href: "#",
+          href: "/cookies?returnTo=" + prevUrl,
           text: t('navigation.footer.cookiePolicy')
         },
         {

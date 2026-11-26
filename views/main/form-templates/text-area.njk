@@ -1,0 +1,21 @@
+{% extends "form-base.njk" %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block formBody %}
+  {{ govukTextarea({
+    hint: hint,
+    name: name,
+    id: id,
+    attributes: attributes,
+    spellcheck: spellcheck,
+    rows: rows,
+    value: value,
+    disabled: disabled,
+    describedBy: describedBy,
+    label: label,
+    autocomplete: autocomplete,
+    errorMessage: errorMessage
+  )} }}
+{% endblock %}

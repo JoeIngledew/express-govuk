@@ -36,3 +36,12 @@ export function storeOriginalFormData(req: Request, namespace: string, formData:
   }
   storeSessionData(req, namespace, stringifiedData);
 }
+
+export function updateSessionData(req: Request, namespace: string, formData: Record<string, string>): void {
+  const existing = getSessionData(req, namespace);
+  const newSession: Record<string, string> = {
+    ...existing,
+    ...formData
+  };
+  storeSessionData(req, namespace, newSession);
+}

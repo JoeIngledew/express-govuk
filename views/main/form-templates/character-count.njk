@@ -1,0 +1,30 @@
+{% extends "form-base.njk" %}
+{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block formBody %}
+  {{ govukCharacterCount({
+    rows: rows,
+    maxlength: maxlength,
+    threshold: threshold,
+    countType: countType,
+    label: label,
+    spellcheck: spellcheck,
+    countMessage: countMessage,
+    textareaDescriptionText: textareaDescriptionText,
+    charactersUnderLimitText: charactersUnderLimitText,
+    charactersAtLimitText: charactersAtLimitText,
+    charactersOverLimitText: charactersOverLimitText,
+    wordsUnderLimitText: wordsUnderLimitText,
+    wordsAtLimitText: wordsAtLimitText,
+    wordsOverLimitText: wordsOverLimitText,
+    name: name,
+    id: id,
+    hint: hint,
+    attributes: attributes,
+    classes: classes,
+    formGroup: formGroup,
+    errorMessage: errorMessage
+  }) }}
+{% endblock %}
