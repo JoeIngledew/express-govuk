@@ -1,7 +1,5 @@
 {% extends "form-base.njk" %}
 {% from "govuk/components/input/macro.njk" import govukInput %}
-{% from "govuk/components/button/macro.njk" import govukButton %}
-{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
 {% block formBody %}
   {{ govukInput({
@@ -22,9 +20,5 @@
     autocapitalize: autocapitalize,
     inputWrapper: inputWrapper,
     errorMessage: errorMessage
-  }) }}
-
-  {{ govukButton({
-    text: "Continue"
   }) }}
 {% endblock %}

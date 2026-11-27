@@ -21,6 +21,10 @@
 
         {% block formBody %}{% endblock %}
 
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
         <input type="hidden" name="_csrf" value="{{ csrfToken }}">
       </form>
     </div>

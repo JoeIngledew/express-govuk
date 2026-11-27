@@ -1,0 +1,34 @@
+router.get('/{{dashCase url}}', (req: Request, res: Response) => {
+  const csrfToken = typeof req.csrfToken === 'function' ? req.csrfToken() : undefined;
+  const sessionData = getSessionData(req, FORM_NAMESPACE);
+  res.render('main/{{dashCase url}}', {
+    csrfToken,
+    postUrl: '/form/{{dashCase url}}',
+    // add options for field & back link
+  });
+});
+
+router.post(
+  '/{{dashCase url}}',
+  // add express validation
+  // body('fieldName').exists(),
+  (req: Request, res: Response) => {
+    const csrfToken = typeof req.csrfToken === 'function' ? req.csrfToken() : undefined;
+    const result = validationResult(req);
+
+    if (!result.isEmpty()) {
+      res.status(BAD_REQUEST);
+      res.render('main/{{dashCase url}}', {
+        // add error content & back link
+        csrfToken,
+        postUrl: '/form/{{dashCase url}}',
+      });
+    } else {
+      // const fields = extractFormFields(req.body, ['myField']);
+      updateSessionData(req, FORM_NAMESPACE, { /* field property */ });
+      // redirect to next page
+      // res.redirect('/form/next-page');
+    }
+});
+
+// FORM ROUTES
