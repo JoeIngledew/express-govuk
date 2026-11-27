@@ -13,10 +13,15 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN NODE_ENV=production pnpm build
 
+FROM base AS deps
+RUN npm install --global corepack@0.36.0 && corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile --prod
+
 FROM base AS runtime
 ENV NODE_ENV=production
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
-COPY --from=build /app/node_modules ./node_modules
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/public/app.js ./public/app.js
 COPY --from=build /app/public/assets ./public/assets
