@@ -31,7 +31,7 @@
     "tests/**/*.ts",
     "packages/**/*.ts",
     "eslint.config.ts",
-    "jest.config.ts",
+    "vitest.config.ts",
     "generators/plopfile.ts"
   ],
   "exclude": ["node_modules", "public"]
