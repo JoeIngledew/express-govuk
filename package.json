@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@types/govuk-frontend": "^6.6.0",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "body-parser": "^2.4.0",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
